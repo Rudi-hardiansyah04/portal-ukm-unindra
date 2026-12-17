@@ -105,15 +105,15 @@
       <form id="daftarForm">
         <div class="form-grid">
           <div class="field-group">
-            <label for="regNpm">NPM Mahasiswa</label>
+            <label for="regNpm" class="wajib">NPM Mahasiswa</label>
             <input type="text" id="regNpm" placeholder="Contoh: 202643500123" required />
           </div>
           <div class="field-group">
-            <label for="regNama">Nama Lengkap</label>
+            <label for="regNama" class="wajib">Nama Lengkap</label>
             <input type="text" id="regNama" placeholder="Nama sesuai KTM" required />
           </div>
           <div class="field-group">
-            <label for="regProdi">Program Studi</label>
+            <label for="regProdi" class="wajib">Program Studi</label>
             <select id="regProdi" required>
               <option value="Sistem Informasi">Sistem Informasi</option>
               <option value="Teknik Informatika">Teknik Informatika</option>
@@ -123,11 +123,11 @@
             </select>
           </div>
           <div class="field-group">
-            <label for="regUkm">UKM Tujuan</label>
+            <label for="regUkm" class="wajib">UKM Tujuan</label>
             <select id="regUkm" required></select>
           </div>
         </div>
-
+         
         <button type="submit" class="btn btn-primary" style="margin-top: 1.25rem;">Kirim Pendaftaran</button>
       </form>
     </section>
