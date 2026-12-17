@@ -6,6 +6,73 @@
   <title>Registrasi Anggota - Portal UKM UNINDRA</title>
   <link rel="stylesheet" href="../../css/style.css" />
 </head>
+  <!-- Custom Modal Alert -->
+<div id="customAlertOverlay" class="custom-alert-overlay">
+  <div class="custom-alert-box">
+    <div class="custom-alert-icon">✓</div>
+    <h3>Pendaftaran Berhasil!</h3>
+    <p id="customAlertMessage"></p>
+    <button type="button" id="customAlertClose" class="btn btn-primary" style="width: 100%;">OK, Mengerti</button>
+  </div>
+</div>
+
+<style>
+  .custom-alert-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 1rem;
+  }
+  .custom-alert-overlay.show {
+    display: flex;
+  }
+  .custom-alert-box {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 380px;
+    width: 100%;
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    animation: popIn 0.22s ease-out;
+  }
+  .custom-alert-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1rem;
+    background: #dcfce7;
+    color: #16a34a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+  }
+  .custom-alert-box h3 {
+    margin: 0 0 0.5rem;
+    color: var(--primary-dark, #002855);
+    font-size: 1.2rem;
+  }
+  .custom-alert-box p {
+    margin: 0 0 1.25rem;
+    color: #475569;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.88); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+</style>
+
+
+  
 <body>
   <header class="navbar">
     <div class="nav-inner">

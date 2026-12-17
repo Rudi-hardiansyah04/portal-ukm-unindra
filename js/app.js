@@ -267,6 +267,21 @@ function setupSearch() {
   });
 }
 
+function showCustomAlert(pesan) {
+  const overlay = document.getElementById('customAlertOverlay');
+  const msgEl = document.getElementById('customAlertMessage');
+  const closeBtn = document.getElementById('customAlertClose');
+  if (!overlay || !msgEl) return alert(pesan);
+
+  msgEl.textContent = pesan;
+  overlay.classList.add('show');
+
+  closeBtn.onclick = () => overlay.classList.remove('show');
+  overlay.onclick = (e) => {
+    if (e.target === overlay) overlay.classList.remove('show');
+  };
+}
+
 function setupFormPendaftaran() {
   const form = document.getElementById('daftarForm');
   const successBox = document.getElementById('daftarSuccess');
@@ -285,7 +300,6 @@ function setupFormPendaftaran() {
     StorageDB.savePendaftar(pendaftar);
 
     form.reset();
-    successBox.textContent = `Pendaftaran atas nama ${nama} (${npm}) ke ${ukm} berhasil dikirim! Silakan cek verifikasi di portal pengurus.`;
-    successBox.style.display = 'block';
+    showCustomAlert(`Pendaftaran atas nama ${nama} (${npm}) ke ${ukm} berhasil dikirim! Silakan cek verifikasi di portal pengurus.`);
   });
 }
