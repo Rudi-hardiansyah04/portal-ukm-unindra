@@ -177,6 +177,7 @@
     const widget = document.createElement('section');
     widget.id = 'ukmRatingWidget';
     widget.className = 'rating-widget-box';
+    widget.style.marginBottom = '0';
 
     function renderWidget() {
       const stats = getUkmRatingStats(activeUkmId);
