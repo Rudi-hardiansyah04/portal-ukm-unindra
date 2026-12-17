@@ -1611,3 +1611,9 @@ img, video, iframe {
     flex-direction: column;
   }
 }
+
+.wajib::after {
+  content: " *";
+  color: #dc2626;
+  font-weight: 700;
+}
