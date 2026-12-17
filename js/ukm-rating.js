@@ -162,14 +162,16 @@
   });
 
   function injectProfileRatingBox() {
-    if (!window.location.pathname.includes('profil.html')) return;
+    const mountEl = document.getElementById('detailRatingMount');
+    if (!mountEl) return;
     if (document.getElementById('ukmRatingWidget')) return;
 
     const params = new URLSearchParams(window.location.search);
     const ukmOptions = getUkmListForDropdown();
     let activeUkmId = (params.get('id') || ukmOptions[0].id).toLowerCase();
 
-    const container = document.querySelector('main, .profil-main, .container') || document.body;
+    const container = mountEl;
+
 
     let selectedStar = 5;
     const widget = document.createElement('section');
