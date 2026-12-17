@@ -178,29 +178,6 @@ function renderProfilPage() {
     initBaveraRallyAnimation(prestasiBox, ukm.nama);
   }
 
-  // Elemen 4: Audio Sambutan & Jingle UKM di Sidebar
-  const sidebar = document.querySelector('.info-sidebar');
-  if (sidebar && !document.getElementById('audioWidgetBox')) {
-    const audioBox = document.createElement('div');
-    audioBox.id = 'audioWidgetBox';
-    audioBox.className = 'audio-widget';
-    audioBox.innerHTML = `
-      <h4>Audio Sambutan &amp; Jingle UKM</h4>
-      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.5rem;">Putar jingle sambutan portal atau file audio lokal.</p>
-      <audio controls style="width:100%; height:36px;">
-        <source src="${prefix}assets/audio/sambutan-bavera.mp3" type="audio/mpeg" />
-      </audio>
-      <div class="audio-controls-row">
-        <button type="button" class="btn btn-primary" id="btnPlayJingle" style="padding:0.45rem 0.8rem; font-size:0.82rem; flex:1;">Putar Jingle</button>
-        <button type="button" class="btn btn-outline" id="btnStopJingle" style="padding:0.45rem 0.8rem; font-size:0.82rem;">Stop</button>
-      </div>
-      <small id="jingleStatus" style="display:block; margin-top:0.4rem; font-size:0.76rem; color:var(--primary); font-weight:600;">Siap diputar</small>
-    `;
-    const daftarBtn = document.getElementById('profilDaftarBtn');
-    sidebar.insertBefore(audioBox, daftarBtn);
-
-    setupBaveraAudio();
-  }
 
   // Program kegiatan
   const programs = ukm.id === 'bavera'
