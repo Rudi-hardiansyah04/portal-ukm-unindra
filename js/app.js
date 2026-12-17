@@ -255,52 +255,6 @@ function renderProfilPage() {
   `;
 }
 
-function setupBaveraAudio() {
-  const playBtn = document.getElementById('btnPlayJingle');
-  const stopBtn = document.getElementById('btnStopJingle');
-  const statusEl = document.getElementById('jingleStatus');
-  if (!playBtn || !stopBtn) return;
-
-  const melody = [261.63, 329.63, 392.0, 523.25, 392.0, 523.25];
-
-  playBtn.addEventListener('click', () => {
-    if (baveraAudioPlaying) return;
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    baveraAudioCtx = new AudioCtx();
-    baveraAudioPlaying = true;
-    statusEl.textContent = 'Memutar jingle sambutan UNINDRA...';
-
-    melody.forEach((freq, idx) => {
-      const osc = baveraAudioCtx.createOscillator();
-      const gain = baveraAudioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.value = freq;
-
-      const t = baveraAudioCtx.currentTime + idx * 0.3;
-      gain.gain.setValueAtTime(0.18, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-
-      osc.connect(gain);
-      gain.connect(baveraAudioCtx.destination);
-      osc.start(t);
-      osc.stop(t + 0.29);
-    });
-
-    setTimeout(() => {
-      baveraAudioPlaying = false;
-      statusEl.textContent = 'Selesai diputar';
-    }, melody.length * 300 + 80);
-  });
-
-  stopBtn.addEventListener('click', () => {
-    if (baveraAudioCtx) {
-      baveraAudioCtx.close();
-      baveraAudioCtx = null;
-    }
-    baveraAudioPlaying = false;
-    statusEl.textContent = 'Dihentikan';
-  });
-}
 
 function populateSelectUKM() {
   const select = document.getElementById('regUkm');
