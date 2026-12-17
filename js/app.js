@@ -227,7 +227,7 @@ function renderProfilPage() {
     </video>
     <div class="bavera-video-caption">
       <span><strong>Dokumentasi Video:</strong> ${ukm.nama}</span>
-      <span style="color: var(--muted);">Path: <code>${videoFile}</code></span>
+    
     </div>
   `;
 }
