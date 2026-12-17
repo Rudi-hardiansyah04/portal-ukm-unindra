@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail UKM - Portal UKM UNINDRA</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../../index.html" class="brand">
+        <span class="brand-badge">U</span>
+        <span>Portal UKM UNINDRA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../../index.html">Beranda</a>
+        <a href="direktori.html" class="active">Direktori UKM</a>
+        <a href="agenda.html">Agenda &amp; Info</a>
+        <a href="daftar.html">Registrasi</a>
+        <a href="../auth/login.html" class="btn btn-primary" style="padding:0.45rem 0.95rem;color:#fff;">Login Pengurus</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding:1.75rem 1rem 3rem;">
+    <!-- Header Profil UKM -->
+    <section class="card" style="padding:1.5rem;border-radius:16px;margin-bottom:1.25rem;background:linear-gradient(135deg,#002855 0%,#0054a6 100%);color:#fff;">
+      <span id="detailKategori" style="display:inline-block;background:rgba(255,255,255,0.18);padding:0.25rem 0.75rem;border-radius:999px;font-size:0.78rem;font-weight:700;margin-bottom:0.5rem;">
+        Bidang Olahraga
+      </span>
+      <h1 id="detailNama" style="margin:0 0 0.45rem;font-size:1.65rem;color:#fff;">UKM Bavera (Badminton)</h1>
+      <p id="detailDeskripsi" style="margin:0;color:#e2e8f0;max-width:760px;line-height:1.55;">
+        Unit Kegiatan Mahasiswa bulutangkis Universitas Indraprasta PGRI (UNINDRA) sebagai wadah pembinaan atlet, latihan rutin, dan sparring antar-kampus.
+      </p>
+    </section>
+
+    <!-- Grid Konten Kiri & Sidebar Info Kanan -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;align-items:start;">
+      <!-- Kolom Kiri: Video & Galeri Dokumentasi -->
+      <div style="grid-column:span 2;min-width:0;">
+        <section class="card" style="padding:1.35rem;border-radius:16px;margin-bottom:1.25rem;">
+          <h2 style="margin:0 0 0.35rem;color:var(--primary-dark,#002855);font-size:1.25rem;">Video Dokumentasi Kegiatan</h2>
+          <p style="margin:0 0 1rem;color:var(--muted,#64748b);font-size:0.9rem;">
+            Cuplikan sesi latihan dan kegiatan anggota di lingkungan kampus UNINDRA.
+          </p>
+          <div style="background:#0f172a;border-radius:12px;overflow:hidden;">
+            <video id="detailVideo" controls style="width:100%;max-height:380px;display:block;" poster="">
+              <source src="../../assets/video/video_latihan4.mp4" type="video/mp4" />
+              Browser Anda tidak mendukung pemutaran video.
+            </video>
+          </div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;font-size:0.82rem;color:var(--muted,#64748b);">
+            <span id="detailVideoCaption">Dokumentasi Video: UKM Bavera (Badminton)</span>
+            <span id="detailVideoPath">Path: assets/video/video_latihan4.mp4</span>
+          </div>
+        </section>
+
+        <!-- Kotak Rating & Penilaian UKM -->
+        <section id="detailRatingMount"></section>
+      </div>
+
+      <!-- Kolom Kanan: Info Jadwal, Lokasi, Kuota & Tombol Daftar -->
+      <aside class="card" style="padding:1.35rem;border-radius:16px;">
+        <div style="margin-bottom:0.95rem;">
+          <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.05em;color:#64748b;text-transform:uppercase;">Jadwal Latihan</div>
+          <div id="detailJadwal" style="font-weight:700;color:#0f172a;margin-top:0.2rem;">Selasa &amp; Jumat, 16.00 - 19.00 WIB</div>
+        </div>
+
+        <div style="margin-bottom:0.95rem;">
+          <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.05em;color:#64748b;text-transform:uppercase;">Lokasi Kegiatan</div>
+          <div id="detailLokasi" style="font-weight:700;color:#0f172a;margin-top:0.2rem;">GOR Kampus B UNINDRA Gedong</div>
+        </div>
+
+        <div style="margin-bottom:0.95rem;">
+          <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.05em;color:#64748b;text-transform:uppercase;">Kuota Penerimaan</div>
+          <div id="detailKuota" style="font-weight:700;color:#0f172a;margin-top:0.2rem;">45 Mahasiswa</div>
+        </div>
+
+        <div style="margin-bottom:1.25rem;">
+          <div style="font-size:0.74rem;font-weight:800;letter-spacing:0.05em;color:#64748b;text-transform:uppercase;">Status Pendaftaran</div>
+          <div id="detailStatus" style="font-weight:700;color:#15803d;margin-top:0.2rem;">Terbuka untuk Mahasiswa UNINDRA</div>
+        </div>
+
+        <div style="display:grid;gap:0.6rem;">
+          <a id="detailDaftarBtn" href="daftar.html?ukm=bavera" class="btn btn-primary" style="text-align:center;justify-content:center;">
+            Daftar Anggota UKM Ini
+          </a>
+          <a href="direktori.html" class="btn btn-outline" style="text-align:center;justify-content:center;">
+            Lihat UKM Lainnya
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../../js/data.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = (params.get('id') || 'bavera').toLowerCase();
+
+      let ukmList = [];
+      if (typeof StorageDB !== 'undefined' && typeof StorageDB.getUKM === 'function') {
+        ukmList = StorageDB.getUKM() || [];
+      }
+      if (!ukmList.length) {
+        try {
+          ukmList = JSON.parse(localStorage.getItem('unindra_ukm_list_v1')) || [];
+        } catch (_) {}
+      }
+
+      const found = ukmList.find(
+        (u) => (u.id || '').toLowerCase() === id || (u.nama || '').toLowerCase().includes(id)
+      );
+
+      if (found) {
+        document.title = found.nama + ' - Portal UKM UNINDRA';
+        document.getElementById('detailKategori').textContent = 'Bidang ' + (found.kategori || 'Kegiatan Mahasiswa');
+        document.getElementById('detailNama').textContent = found.nama;
+        document.getElementById('detailDeskripsi').textContent = found.deskripsi || '';
+        document.getElementById('detailJadwal').textContent = found.jadwal || '-';
+        document.getElementById('detailLokasi').textContent = found.lokasi || '-';
+        document.getElementById('detailKuota').textContent = (found.kuota || 40) + ' Mahasiswa';
+        document.getElementById('detailStatus').textContent =
+          found.status === 'Ditutup' ? 'Pendaftaran Ditutup Sementara' : 'Terbuka untuk Mahasiswa UNINDRA';
+        document.getElementById('detailVideoCaption').textContent = 'Dokumentasi Video: ' + found.nama;
+        document.getElementById('detailDaftarBtn').href = 'daftar.html?ukm=' + encodeURIComponent(found.id || found.nama);
+      }
+    });
+  </script>
+  <script src="../../js/ukm-rating.js"></script>
+  <script src="../../js/jazz-music.js"></script>
+</body>
+</html>

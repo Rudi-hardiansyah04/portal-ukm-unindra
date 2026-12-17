@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrasi Anggota - Portal UKM UNINDRA</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="../../index.html" class="nav-brand">
+        <span class="brand-badge">U</span>
+        <span>Portal UKM UNINDRA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../../index.html">Beranda</a>
+        <a href="direktori.html">Direktori UKM</a>
+        <a href="agenda.html">Agenda &amp; Info</a>
+        <a href="daftar.html" class="active-link">Registrasi</a>
+        <a href="../auth/login.html" class="btn btn-primary">Login Pengurus</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="page-header-inner">
+      <span style="color: var(--accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Keanggotaan Baru</span>
+      <h1>Formulir Registrasi Anggota UKM</h1>
+      <p>Lengkapi data mahasiswa UNINDRA untuk diverifikasi oleh pengurus UKM tujuan.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="daftar-section">
+      <div id="daftarSuccess" class="alert-success" style="margin-top:0; margin-bottom:1.25rem;"></div>
+
+      <form id="daftarForm">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="regNpm">NPM Mahasiswa</label>
+            <input type="text" id="regNpm" placeholder="Contoh: 202643500123" required />
+          </div>
+          <div class="field-group">
+            <label for="regNama">Nama Lengkap</label>
+            <input type="text" id="regNama" placeholder="Nama sesuai KTM" required />
+          </div>
+          <div class="field-group">
+            <label for="regProdi">Program Studi</label>
+            <select id="regProdi" required>
+              <option value="Sistem Informasi">Sistem Informasi</option>
+              <option value="Teknik Informatika">Teknik Informatika</option>
+              <option value="Teknik Industri">Teknik Industri</option>
+              <option value="Pendidikan Bahasa Inggris">Pendidikan Bahasa Inggris</option>
+              <option value="Desain Komunikasi Visual">Desain Komunikasi Visual</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="regUkm">UKM Tujuan</label>
+            <select id="regUkm" required></select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top: 1.25rem;">Kirim Pendaftaran</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: #fff;">Portal Kemahasiswaan &amp; UKM UNINDRA</strong><br />
+        <span>Kampus A (Nangka) &amp; Kampus B (Gedong), Universitas Indraprasta PGRI</span>
+      </div>
+      <div>
+        <a href="../auth/login.html" style="color: #fde68a; text-decoration: none; font-weight: 600;">Portal Admin &amp; Pengurus &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/data.js"></script>
+  <script src="../../js/app.js"></script>
+  <script src="../../js/scroll-effect.js"></script>
+  <script src="../../js/auth-status.js"></script>
+  <script src="../../js/ukm-rating.js"></script>
+  <script src="../../js/ukm-dropdown.js"></script>
+  <script src="../../js/jazz-music.js"></script>
+</body>
+</html>

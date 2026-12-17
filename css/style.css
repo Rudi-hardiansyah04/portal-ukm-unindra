@@ -1,0 +1,1613 @@
+:root {
+  --primary: #0054a6;
+  --primary-dark: #003b75;
+  --primary-hover: #0066cc;
+  --sky-unindra: #0082d1;
+  --accent: #fbb03b;
+  --accent-hover: #e59a24;
+  --pgri-red: #d32f2f;
+
+  --bg: #f0f5fa;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #52657a;
+  --border: #d6e2ef;
+  --danger: #d32f2f;
+  --success: #15803d;
+  --radius: 14px;
+  --shadow-sm: 0 2px 8px rgba(0, 59, 117, 0.06);
+  --shadow-md: 0 10px 25px rgba(0, 59, 117, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: #002855;
+  font-weight: 700;
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  background: #e6f0fa;
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--primary);
+  padding: 0.85rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 800;
+  font-size: 1.12rem;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--primary), var(--sky-unindra));
+  border: 2px solid var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.nav-links a:not(.btn) {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.nav-links a:not(.btn):hover {
+  color: var(--primary);
+}
+
+.nav-links a.active-link {
+  color: var(--primary);
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.2rem;
+}
+
+/* Tombol Hamburger (sembunyi di Laptop & Tablet) */
+.nav-toggle {
+  display: none;
+  background: #e6f0fa;
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding: 0.35rem 0.7rem;
+  border-radius: 9px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Hero Portal Kampus */
+.hero {
+  background: radial-gradient(circle at top right, var(--sky-unindra) 0%, var(--primary) 50%, var(--primary-dark) 100%);
+  color: #ffffff;
+  padding: 3.75rem 1.5rem 4.25rem;
+  border-bottom: 4px solid var(--accent);
+}
+
+.hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(251, 176, 59, 0.6);
+  color: #ffe082;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
+  line-height: 1.22;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: #e0f0ff;
+  font-size: 1.02rem;
+  max-width: 580px;
+  margin-bottom: 1.6rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.hero-card {
+  background: rgba(0, 38, 77, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.hero-card h3 {
+  font-size: 0.98rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.hero-stat-item {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.9rem;
+  border-radius: 10px;
+}
+
+.hero-stat-item strong {
+  display: block;
+  font-size: 1.5rem;
+  color: #ffffff;
+}
+
+.hero-stat-item span {
+  font-size: 0.78rem;
+  color: #d6e8fa;
+}
+
+/* Container & Section Title */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+
+.section-block {
+  margin-bottom: 3rem;
+}
+
+.section-heading {
+  margin-bottom: 1.25rem;
+}
+
+.section-heading span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary);
+}
+
+.section-heading h2 {
+  font-size: 1.55rem;
+  color: var(--primary-dark);
+}
+
+/* Spotlight UKM Unggulan */
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.spotlight-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.spotlight-badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+}
+
+.spotlight-card h3 {
+  font-size: 1.45rem;
+  color: var(--primary-dark);
+}
+
+.spotlight-highlight {
+  background: #f0f7ff;
+  border: 1px solid #cce3fa;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  color: var(--primary-dark);
+}
+
+/* Agenda Kegiatan */
+.agenda-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.agenda-item {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.agenda-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.agenda-date {
+  min-width: 62px;
+  background: var(--primary);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 0.45rem 0.4rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.agenda-date small {
+  display: block;
+  font-weight: 500;
+  color: #ffe082;
+  font-size: 0.72rem;
+}
+
+.agenda-info h4 {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.agenda-info p {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Direktori UKM */
+.toolbar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.search-box {
+  min-width: 240px;
+  flex: 1;
+  max-width: 320px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  background: var(--bg);
+}
+
+.ukm-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ukm-row {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.6fr 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ukm-row:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.ukm-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: #e6f0fa;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.4rem;
+}
+
+.ukm-row h3 {
+  font-size: 1.12rem;
+  color: var(--primary-dark);
+  margin-bottom: 0.3rem;
+}
+
+.ukm-desc {
+  font-size: 0.89rem;
+  color: var(--muted);
+}
+
+.ukm-schedule {
+  font-size: 0.84rem;
+  color: var(--text);
+  background: var(--bg);
+  padding: 0.75rem 0.95rem;
+  border-radius: 10px;
+}
+
+.ukm-row-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 125px;
+}
+
+/* Kabar Kemahasiswaan */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.news-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.news-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.news-card h3 {
+  font-size: 1.05rem;
+  color: var(--primary-dark);
+  margin-bottom: 0.45rem;
+}
+
+.news-card p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Form Pendaftaran */
+.daftar-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.field-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.94rem;
+  background: var(--bg);
+}
+
+.alert-success {
+  display: none;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+/* Modal Detail */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 38, 77, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--surface);
+  border-top: 5px solid var(--primary);
+  border-radius: var(--radius);
+  max-width: 500px;
+  width: 100%;
+  padding: 1.6rem;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.modal-close {
+  background: var(--bg);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Footer */
+.footer {
+  background: var(--primary-dark);
+  border-top: 4px solid var(--accent);
+  color: #d6e8fa;
+  padding: 2rem 1.5rem;
+  margin-top: 3rem;
+  font-size: 0.88rem;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* --- Halaman Sub-Menu (Multi-Page) --- */
+.page-header {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: #ffffff;
+  padding: 2.5rem 1.5rem;
+  border-bottom: 4px solid var(--accent);
+}
+
+.page-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.page-header h1 {
+  font-size: 1.85rem;
+  margin-top: 0.35rem;
+}
+
+.page-header p {
+  color: #dbeafe;
+  max-width: 640px;
+  margin-top: 0.4rem;
+}
+
+.quick-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.quick-nav-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.quick-nav-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.quick-nav-card h3 {
+  color: var(--primary-dark);
+  margin-bottom: 0.35rem;
+}
+
+.quick-nav-card p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* --- Slot Video UKM Bavera --- */
+.bavera-video-box {
+  background: #002855;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.bavera-video-box video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  background: #001f42;
+  object-fit: cover;
+}
+
+.bavera-video-caption {
+  background: #f0f7ff;
+  border-top: 1px solid #cce3fa;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.8rem;
+  color: var(--primary-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* --- Halaman Profil Lengkap UKM --- */
+.profil-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.profil-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+
+.profil-card h2 {
+  font-size: 1.25rem;
+  color: var(--primary-dark);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--bg);
+}
+
+.program-list {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.foto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.foto-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.foto-item img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.foto-item figcaption {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  background: #ffffff;
+}
+
+.info-sidebar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 84px;
+}
+
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 1rem 0 1.4rem;
+  font-size: 0.9rem;
+}
+
+.info-list div {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.info-list span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* --- Simulasi Mini Rally Badminton (HTML5 Canvas) --- */
+.rally-canvas-wrap {
+  background: #002855;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  padding: 0.9rem;
+  margin-top: 1rem;
+  color: #ffffff;
+}
+
+.rally-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.rally-canvas-wrap canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: #003b75;
+}
+
+.rally-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+}
+
+/* --- Animasi Partikel Bintang / Bunga saat Scroll --- */
+@keyframes floatSparkle {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.4) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1.1) rotate(90deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-65px) scale(0.6) rotate(220deg);
+  }
+}
+
+.scroll-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  user-select: none;
+  animation: floatSparkle 1.35s ease-out forwards;
+  filter: drop-shadow(0 2px 6px rgba(251, 176, 59, 0.45));
+}
+
+/* --- Tombol Bulat Besar Ikon Musik --- */
+.jazz-float-player {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9998;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: var(--accent);
+  border: 3px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(0, 40, 85, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jazz-float-player:hover {
+  transform: scale(1.08);
+}
+
+.music-symbol-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(251, 176, 59, 0.65), 0 10px 24px rgba(0, 40, 85, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(251, 176, 59, 0), 0 10px 24px rgba(0, 40, 85, 0.35);
+  }
+}
+
+@keyframes noteDance {
+  0%, 100% { transform: rotate(-10deg) scale(1); }
+  50% { transform: rotate(12deg) scale(1.12); }
+}
+
+.jazz-playing {
+  animation: musicPulse 1.6s infinite;
+  background: linear-gradient(135deg, #0054a6 0%, #002855 100%);
+}
+
+.jazz-playing .music-symbol-icon {
+  animation: noteDance 0.9s ease-in-out infinite;
+}
+
+.yt-mini-box {
+  position: fixed;
+  right: 20px;
+  bottom: 90px;
+  width: 220px;
+  height: 124px;
+  z-index: 9997;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  background: #001f42;
+  box-shadow: 0 10px 24px rgba(0, 40, 85, 0.35);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.yt-mini-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+/* --- Halaman Login Pengurus & Admin --- */
+.auth-wrapper {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.auth-card h2 {
+  color: var(--primary-dark);
+  margin-bottom: 0.35rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 84, 166, 0.14);
+}
+
+/* --- Indikator Status Sedang Login di Navbar --- */
+.auth-status-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.badge-logged-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1.5px solid #10b981;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.badge-logged-in:hover {
+  background: #d1fae5;
+  transform: translateY(-1px);
+}
+
+.status-dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+}
+
+.btn-logout-mini {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  border-radius: 999px;
+  padding: 0.42rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-logout-mini:hover {
+  background: #fecaca;
+}
+
+/* --- Fitur Rating & Penilaian UKM --- */
+.ukm-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 0.45rem 0;
+}
+
+.rating-widget-box {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-top: 1.25rem;
+  box-shadow: 0 6px 18px rgba(0, 40, 85, 0.06);
+}
+
+.star-picker {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.6rem 0;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  color: #cbd5e1;
+  transition: transform 0.15s ease, color 0.15s ease;
+  padding: 0;
+}
+
+.star-btn.active,
+.star-btn:hover {
+  color: #f59e0b;
+  transform: scale(1.15);
+}
+
+.review-item {
+  border-top: 1px solid var(--border, #e2e8f0);
+  padding: 0.7rem 0;
+  font-size: 0.86rem;
+}
+
+/* --- Field Dropdown Pilih UKM --- */
+.ukm-dropdown-select {
+  width: 100%;
+  padding: 0.72rem 2.4rem 0.72rem 0.9rem;
+  border: 1.5px solid var(--border, #cbd5e1);
+  border-radius: 10px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text, #0f172a);
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23002855' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 13px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ukm-dropdown-select:focus {
+  outline: none;
+  border-color: var(--primary, #0054a6);
+  box-shadow: 0 0 0 3px rgba(0, 84, 166, 0.15);
+}
+
+/* --- Bar Bintang Visual di Setiap UKM --- */
+.ukm-star-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  margin: 0.45rem 0;
+  font-size: 0.82rem;
+}
+
+.ukm-stars-visual {
+  color: #f59e0b;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.ukm-stars-visual .star-dim {
+  color: #cbd5e1;
+}
+
+.ukm-rating-score {
+  font-weight: 800;
+  color: #92400e;
+}
+
+.ukm-rating-count {
+  color: #78350f;
+  font-weight: 500;
+  font-size: 0.78rem;
+}
+
+/* --- Animasi Badminton (Shuttlecock & Smash) --- */
+.badminton-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #002855 0%, #0054a6 100%);
+  color: #ffffff;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.shuttlecock-fly {
+  font-size: 2rem;
+  display: inline-block;
+  animation: shuttleRally 2.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+
+.racket-swing {
+  font-size: 2.1rem;
+  display: inline-block;
+  animation: racketHit 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes shuttleRally {
+  0% { transform: translate(-10px, 8px) rotate(-25deg) scale(0.95); }
+  50% { transform: translate(65px, -16px) rotate(15deg) scale(1.12); }
+  100% { transform: translate(140px, 6px) rotate(45deg) scale(0.95); }
+}
+
+@keyframes racketHit {
+  0% { transform: rotate(-18deg); }
+  50% { transform: rotate(12deg) scale(1.08); }
+  100% { transform: rotate(-10deg); }
+}
+
+/* --- Interactive Badminton Smash Court (UKM Bavera) --- */
+.smash-court-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #047857 0%, #065f46 60%, #022c22 100%);
+  border: 2px solid #34d399;
+  color: #ffffff;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 1.25rem;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 10px 24px rgba(4, 120, 87, 0.25);
+  transition: transform 0.12s ease;
+}
+
+.smash-court-card:active {
+  transform: scale(0.985);
+}
+
+.smash-court-lines {
+  position: absolute;
+  inset: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.smash-court-net {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #ffffff 0px,
+    #ffffff 6px,
+    transparent 6px,
+    transparent 10px
+  );
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.smash-arena-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.smash-shuttle {
+  position: relative;
+  display: inline-block;
+  font-size: 2.2rem;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+}
+
+.smash-shuttle.is-smashing {
+  animation: smashStrike 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes smashStrike {
+  0% { transform: translate(0, -18px) rotate(-35deg) scale(1.25); }
+  45% { transform: translate(115px, 16px) rotate(55deg) scale(0.95); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+.smash-flash-text {
+  position: absolute;
+  right: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%) scale(0.5);
+  font-weight: 900;
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  color: #fde047;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.smash-flash-text.show {
+  animation: smashPop 0.55s ease-out forwards;
+}
+
+@keyframes smashPop {
+  0% { opacity: 1; transform: translateY(-50%) scale(0.75) rotate(-6deg); }
+  50% { opacity: 1; transform: translateY(-65%) scale(1.2) rotate(4deg); }
+  100% { opacity: 0; transform: translateY(-85%) scale(1) rotate(0deg); }
+}
+
+.btn-smash-trigger {
+  background: #facc15;
+  color: #022c22;
+  border: none;
+  border-radius: 999px;
+  padding: 0.48rem 1.05rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(250, 204, 21, 0.35);
+}
+
+.btn-smash-trigger:hover {
+  background: #fde047;
+}
+
+/* =========================================================
+   RESPONSIVE: TABLET (769px – 1024px)
+   ========================================================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .navbar {
+    padding: 0.8rem 1.25rem;
+  }
+
+  .nav-links {
+    gap: 0.9rem;
+  }
+
+  .nav-links a:not(.btn) {
+    font-size: 0.86rem;
+  }
+
+  .hero {
+    padding: 2.75rem 1.25rem 3.25rem;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 1.5rem;
+  }
+
+  .spotlight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ukm-row {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 1rem;
+  }
+
+  .ukm-row-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profil-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .info-sidebar {
+    position: static;
+  }
+
+  .quick-nav-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE: MOBILE / HP (<= 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 1rem;
+  }
+
+  .nav-inner {
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .nav-brand {
+    font-size: 1rem;
+  }
+
+  .brand-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a:not(.btn) {
+    display: block;
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+  }
+
+  .nav-links a:not(.btn):hover,
+  .nav-links a.active-link {
+    background: #e6f0fa;
+    border-bottom: none;
+  }
+
+  .auth-status-group {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 0.25rem;
+  }
+
+  .hero {
+    padding: 2.25rem 1rem 2.75rem;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero p {
+    font-size: 0.94rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+
+  .container {
+    padding: 1.5rem 1rem;
+  }
+
+  .page-header {
+    padding: 1.75rem 1rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.45rem;
+  }
+
+  .spotlight-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spotlight-card,
+  .agenda-panel,
+  .daftar-section,
+  .profil-card {
+    padding: 1.25rem;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.85rem;
+  }
+
+  .search-box {
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  .ukm-row {
+    grid-template-columns: 1fr;
+    padding: 1.1rem;
+    gap: 0.85rem;
+  }
+
+  .ukm-row-actions {
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .ukm-row-actions .btn {
+    flex: 1;
+  }
+
+  .news-grid,
+  .quick-nav-grid,
+  .foto-grid,
+  .form-grid,
+  .profil-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .info-sidebar {
+    position: static;
+  }
+
+  .form-grid input,
+  .form-grid select,
+  .form-group input,
+  .form-group select,
+  .ukm-dropdown-select,
+  .search-box input {
+    font-size: 16px;
+  }
+
+  .auth-wrapper {
+    padding: 1.25rem 1rem;
+  }
+
+  .auth-card {
+    padding: 1.4rem;
+  }
+
+  .badminton-stage {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .smash-arena-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .jazz-float-player {
+    width: 50px;
+    height: 50px;
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .music-symbol-icon {
+    font-size: 1.4rem;
+  }
+
+  .yt-mini-box {
+    right: 14px;
+    bottom: 72px;
+    width: 180px;
+    height: 102px;
+  }
+
+  .footer {
+    padding: 1.5rem 1rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE: HP LAYAR KECIL (<= 420px)
+   ========================================================= */
+@media (max-width: 420px) {
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ukm-row-actions {
+    flex-direction: column;
+  }
+}

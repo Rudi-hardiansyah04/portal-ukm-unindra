@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direktori UKM - Portal UKM UNINDRA</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="../../index.html" class="nav-brand">
+        <span class="brand-badge">U</span>
+        <span>Portal UKM UNINDRA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../../index.html">Beranda</a>
+        <a href="direktori.html" class="active-link">Direktori UKM</a>
+        <a href="agenda.html">Agenda &amp; Info</a>
+        <a href="daftar.html">Registrasi</a>
+        <a href="../auth/login.html" class="btn btn-primary">Login Pengurus</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="page-header-inner">
+      <span style="color: var(--accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Organisasi Kemahasiswaan</span>
+      <h1>Direktori Unit Kegiatan Mahasiswa UNINDRA</h1>
+      <p>Jelajahi 14 UKM aktif di Kampus A (Nangka) dan Kampus B (Gedong) berdasarkan bidang minatmu.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-kategori="Semua">Semua Bidang</button>
+        <button class="filter-btn" data-kategori="Olahraga">Olahraga</button>
+        <button class="filter-btn" data-kategori="Seni & Budaya">Seni &amp; Budaya</button>
+        <button class="filter-btn" data-kategori="Penalaran">Penalaran</button>
+        <button class="filter-btn" data-kategori="Khusus & Sosial">Khusus &amp; Sosial</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="Cari Bavera, Teater, Mapala, LPM..." />
+      </div>
+    </div>
+
+    <div class="ukm-directory" id="ukmDirectory"></div>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="ukm-tag" id="modalKategori">Bidang</span>
+          <h3 id="modalNama" style="margin-top: 0.25rem;">Nama UKM</h3>
+        </div>
+        <button class="modal-close" id="closeModalBtn" aria-label="Tutup">&times;</button>
+      </div>
+      <p id="modalDeskripsi" style="color: var(--muted); font-size: 0.92rem; margin-bottom: 0.9rem;"></p>
+      <div class="spotlight-highlight" style="margin-bottom: 1rem;">
+        <strong>Sorotan Prestasi:</strong> <span id="modalPrestasi"></span>
+      </div>
+      <div style="font-size: 0.88rem; margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem;">
+        <div><strong>Jadwal Rutin:</strong> <span id="modalJadwal"></span></div>
+        <div><strong>Lokasi Latihan:</strong> <span id="modalLokasi"></span></div>
+        <div><strong>Kuota Anggota:</strong> <span id="modalKuota"></span> mahasiswa</div>
+      </div>
+      <a class="btn btn-primary" id="modalPilihBtn" href="daftar.html" style="width: 100%;">Lanjut ke Halaman Pendaftaran</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: #fff;">Portal Kemahasiswaan &amp; UKM UNINDRA</strong><br />
+        <span>Kampus A (Nangka) &amp; Kampus B (Gedong), Universitas Indraprasta PGRI</span>
+      </div>
+      <div>
+        <a href="../auth/login.html" style="color: #fde68a; text-decoration: none; font-weight: 600;">Portal Admin &amp; Pengurus &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/data.js"></script>
+  <script src="../../js/app.js"></script>
+  <script src="../../js/scroll-effect.js"></script>
+  <script src="../../js/auth-status.js"></script>
+  <script src="../../js/ukm-rating.js"></script>
+  <script src="../../js/jazz-music.js"></script>
+</body>
+</html>

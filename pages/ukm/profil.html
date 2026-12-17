@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil UKM - Portal UKM UNINDRA</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="../../index.html" class="nav-brand">
+        <span class="brand-badge">U</span>
+        <span>Portal UKM UNINDRA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../../index.html">Beranda</a>
+        <a href="direktori.html" class="active-link">Direktori UKM</a>
+        <a href="agenda.html">Agenda &amp; Info</a>
+        <a href="daftar.html">Registrasi</a>
+        <a href="../auth/login.html" class="btn btn-primary">Login Pengurus</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="page-header-inner">
+      <a href="direktori.html" style="color: #fde68a; text-decoration: none; font-size: 0.85rem; font-weight: 600;">&larr; Kembali ke Direktori UKM</a>
+      <div style="margin-top: 0.65rem;">
+        <span id="profilKategori" style="background: rgba(255,255,255,0.16); color: var(--accent); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;">Bidang</span>
+      </div>
+      <h1 id="profilNama">Memuat Profil UKM...</h1>
+      <p id="profilSubjudul">Unit Kegiatan Mahasiswa Resmi Universitas Indraprasta PGRI</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="profil-layout">
+      <!-- Kolom Utama: Deskripsi, Program, Galeri Foto, Video Dokumentasi -->
+      <div>
+        <section class="profil-card">
+          <h2>Tentang Organisasi</h2>
+          <p id="profilDeskripsi" style="font-size: 0.95rem; color: var(--text); margin-bottom: 1rem;"></p>
+          <div class="spotlight-highlight">
+            <strong>Sorotan Prestasi:</strong> <span id="profilPrestasi"></span>
+          </div>
+        </section>
+
+        <section class="profil-card">
+          <h2>Fokus Kegiatan &amp; Pembinaan</h2>
+          <ul class="program-list" id="profilProgram"></ul>
+        </section>
+
+        <section class="profil-card">
+          <h2>Galeri Foto Dokumentasi</h2>
+          <p style="font-size: 0.86rem; color: var(--muted);">Dokumentasi aktivitas latihan rutin dan kegiatan lapangan anggota UKM.</p>
+          <div class="foto-grid" id="profilGaleri"></div>
+        </section>
+
+        <section class="profil-card" id="videoSection">
+          <h2>Video Dokumentasi Kegiatan</h2>
+          <p style="font-size: 0.86rem; color: var(--muted); margin-bottom: 0.85rem;">Cuplikan sesi latihan dan kegiatan anggota di lingkungan kampus UNINDRA.</p>
+          <div class="bavera-video-box" id="profilVideoBox"></div>
+        </section>
+      </div>
+
+      <!-- Kolom Samping: Info Jadwal, Lokasi, & Tombol Gabung -->
+      <aside class="info-sidebar">
+        <h3 style="color: var(--primary-dark);">Informasi Keanggotaan</h3>
+        <div class="info-list">
+          <div>
+            <span>Jadwal Latihan</span>
+            <strong id="profilJadwal">-</strong>
+          </div>
+          <div>
+            <span>Lokasi Kegiatan</span>
+            <strong id="profilLokasi">-</strong>
+          </div>
+          <div>
+            <span>Kuota Penerimaan</span>
+            <strong id="profilKuota">-</strong>
+          </div>
+          <div>
+            <span>Status Pendaftaran</span>
+            <strong style="color: var(--success);">Terbuka untuk Mahasiswa UNINDRA</strong>
+          </div>
+        </div>
+
+        <a id="profilDaftarBtn" href="daftar.html" class="btn btn-primary" style="width: 100%; margin-bottom: 0.6rem;">Daftar Anggota UKM Ini</a>
+        <a href="direktori.html" class="btn btn-outline" style="width: 100%;">Lihat UKM Lainnya</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: #fff;">Portal Kemahasiswaan &amp; UKM UNINDRA</strong><br />
+        <span>Kampus A (Nangka) &amp; Kampus B (Gedong), Universitas Indraprasta PGRI</span>
+      </div>
+      <div>
+        <a href="../auth/login.html" style="color: #fde68a; text-decoration: none; font-weight: 600;">Portal Admin &amp; Pengurus &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../js/data.js"></script>
+  <script src="../../js/pages/bavera-anim.js"></script>
+  <script src="../../js/scroll-effect.js"></script>
+  <script src="../../js/app.js"></script>
+  <script src="../../js/auth-status.js"></script>
+  <script src="../../js/ukm-rating.js"></script>
+  <script src="../../js/badminton-anim.js"></script>
+  <script src="../../js/jazz-music.js"></script>
+</body>
+</html>

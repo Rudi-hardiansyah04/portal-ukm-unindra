@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Admin - Portal UKM UNINDRA</title>
+  
+  
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/pages/admin.css" />
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">UKM UNINDRA</div>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="../../index.html">Lihat Beranda</a>
+      <a href="#" id="logoutBtn">Keluar</a>
+    </aside>
+
+    <main class="admin-main">
+      <div class="topbar">
+        <div>
+          <h1>Dashboard Pengelola</h1>
+          <p id="welcomeUser" style="color: var(--muted); font-size: 0.9rem;"></p>
+        </div>
+      </div>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Total UKM Aktif</span>
+          <strong id="statUkm">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Total Pendaftar</span>
+          <strong id="statPendaftar">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Menunggu Verifikasi</span>
+          <strong id="statMenunggu">0</strong>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>Pendaftar Anggota Terbaru</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>NPM</th>
+              <th>Nama</th>
+              <th>Prodi</th>
+              <th>UKM Tujuan</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="pendaftarTableBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/utils/session.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/pages/admin.js"></script>
+  <script src="../../js/scroll-effect.js"></script>
+  <script src="../../js/auth-status.js"></script>
+  <script src="../../js/pages/admin-sync.js"></script>
+  <script src="../../js/ukm-rating.js"></script>
+  <script src="../../js/jazz-music.js"></script>
+</body>
+</html>

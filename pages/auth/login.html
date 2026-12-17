@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Pengurus & Admin - Portal UKM UNINDRA</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/pages/auth.css" />
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <div class="auth-header">
+        <h1>Portal UKM UNINDRA</h1>
+        <p>Masuk sebagai Admin Kampus atau Pengurus UKM</p>
+      </div>
+
+      <div id="loginError" class="alert-error"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="username">Username / NPM</label>
+          <input type="text" id="username" placeholder="Contoh: admin atau bavera" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Kata Sandi</label>
+          <input type="password" id="password" placeholder="Masukkan kata sandi" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk</button>
+      </form>
+
+      <div class="demo-box">
+        <strong>Akun Demo:</strong><br />
+        Admin: <code>admin</code> / <code>admin123</code><br />
+        Pengurus Bavera: <code>bavera</code> / <code>bavera123</code>
+      </div>
+
+      <div class="auth-footer">
+        <a href="../../index.html">&larr; Kembali ke Beranda Portal</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/utils/session.js"></script>
+  <script src="../../js/pages/login.js"></script>
+  <script src="../../js/scroll-effect.js"></script>
+  <script src="../../js/auth-status.js"></script>
+  <script src="../../js/ukm-rating.js"></script>
+  <script src="../../js/jazz-music.js"></script>
+</body>
+</html>

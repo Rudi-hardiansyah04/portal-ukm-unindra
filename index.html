@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda - Portal UKM UNINDRA</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <span class="brand-badge">U</span>
+        <span>Portal UKM UNINDRA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active-link">Beranda</a>
+        <a href="pages/ukm/direktori.html">Direktori UKM</a>
+        <a href="pages/ukm/agenda.html">Agenda &amp; Info</a>
+        <a href="pages/ukm/daftar.html">Registrasi</a>
+        <a href="pages/auth/login.html" class="btn btn-primary">Login Pengurus</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-pill">Biro Kemahasiswaan • Universitas Indraprasta PGRI</span>
+        <h1>Pusat Informasi Kegiatan &amp; Organisasi Mahasiswa UNINDRA</h1>
+        <p>Jelajahi profil resmi Unit Kegiatan Mahasiswa, cek jadwal latihan di Kampus A &amp; B, serta daftarkan keanggotaanmu secara daring.</p>
+        <div class="hero-actions">
+          <a href="pages/ukm/direktori.html" class="btn btn-accent">Buka Direktori UKM</a>
+          <a href="pages/ukm/daftar.html" class="btn" style="background: rgba(255,255,255,0.14); color: #fff;">Form Registrasi</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h3>Statistik Kemahasiswaan</h3>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <strong id="heroTotalUkm">3</strong>
+            <span>UKM Terdaftar</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong id="heroTotalPendaftar">3</strong>
+            <span>Calon Anggota</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>2</strong>
+            <span>Lokasi Kampus</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong>Aktif</strong>
+            <span>Semester 2026</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-block">
+      <div class="spotlight-grid">
+        <article class="spotlight-card" id="spotlightContainer"></article>
+
+        <div class="agenda-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">Kalender Terdekat</span>
+              <h3 style="color: var(--primary-dark);">Agenda Latihan &amp; Acara</h3>
+            </div>
+            <a href="pages/ukm/agenda.html" style="font-size:0.85rem; font-weight:600; color:var(--primary); text-decoration:none;">Semua &rarr;</a>
+          </div>
+          <div id="agendaList"></div>
+        </div>
+      </div>
+
+      <div class="quick-nav-grid">
+        <a href="pages/ukm/direktori.html" class="quick-nav-card">
+          <h3>Direktori Lengkap UKM &rarr;</h3>
+          <p>Filter UKM bidang Olahraga, Seni &amp; Budaya, maupun Penalaran beserta kuota anggota.</p>
+        </a>
+        <a href="pages/ukm/agenda.html" class="quick-nav-card">
+          <h3>Agenda &amp; Prestasi &rarr;</h3>
+          <p>Pantau jadwal latihan rutin di Kampus Nangka maupun Gedong serta berita kejuaraan.</p>
+        </a>
+        <a href="pages/ukm/daftar.html" class="quick-nav-card">
+          <h3>Pendaftaran Anggota &rarr;</h3>
+          <p>Ajukan keanggotaan baru dengan NPM dan pantau verifikasi dari pengurus UKM.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="ukm-tag" id="modalKategori">Bidang</span>
+          <h3 id="modalNama" style="margin-top: 0.25rem;">Nama UKM</h3>
+        </div>
+        <button class="modal-close" id="closeModalBtn" aria-label="Tutup">&times;</button>
+      </div>
+      <p id="modalDeskripsi" style="color: var(--muted); font-size: 0.92rem; margin-bottom: 0.9rem;"></p>
+      <div class="spotlight-highlight" style="margin-bottom: 1rem;">
+        <strong>Sorotan Prestasi:</strong> <span id="modalPrestasi"></span>
+      </div>
+      <div style="font-size: 0.88rem; margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem;">
+        <div><strong>Jadwal Rutin:</strong> <span id="modalJadwal"></span></div>
+        <div><strong>Lokasi Latihan:</strong> <span id="modalLokasi"></span></div>
+        <div><strong>Kuota Anggota:</strong> <span id="modalKuota"></span> mahasiswa</div>
+      </div>
+      <a class="btn btn-primary" id="modalPilihBtn" href="pages/ukm/daftar.html" style="width: 100%;">Lanjut ke Halaman Pendaftaran</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color: #fff;">Portal Kemahasiswaan &amp; UKM UNINDRA</strong><br />
+        <span>Kampus A (Nangka) &amp; Kampus B (Gedong), Universitas Indraprasta PGRI</span>
+      </div>
+      <div>
+        <a href="pages/auth/login.html" style="color: #fde68a; text-decoration: none; font-weight: 600;">Portal Admin &amp; Pengurus &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/scroll-effect.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth-status.js"></script>
+  <script src="js/ukm-rating.js"></script>
+  <script src="js/jazz-music.js"></script>
+</body>
+</html>
