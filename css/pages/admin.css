@@ -116,3 +116,62 @@ th, td {
   .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .sidebar-brand { width: 100%; }
 }
+
+/* Responsif untuk layar Tablet & HP */
+@media (max-width: 768px) {
+  /* Ubah layout dari sampingan (kiri-kanan) jadi atas-bawah */
+  .admin-layout,
+  .dashboard-container,
+  .admin-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* Menu sidebar berubah jadi bar menu atas yang bisa di-scroll ke samping */
+  .sidebar,
+  .admin-sidebar,
+  .admin-nav {
+    width: 100% !important;
+    min-width: 100% !important;
+    height: auto !important;
+    position: relative !important;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .sidebar a,
+  .admin-sidebar a,
+  .admin-nav a {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Konten utama mengambil lebar penuh */
+  .main-content,
+  .admin-content,
+  .dashboard-main {
+    width: 100% !important;
+    margin-left: 0 !important;
+    padding: 16px;
+  }
+
+  /* Kartu statistik tersusun rapi 1 atau 2 kolom */
+  .stats-grid,
+  .card-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  /* Tabel data bisa digeser ke samping tanpa merusak layar HP */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
