@@ -5,7 +5,9 @@
   // =========================================================
   // SIMPAN FILE MP3 DI: assets/audio/bg-music.mp3
   // =========================================================
-  const AUDIO_SRC = new URL("assets/Audio/bg-music.mp3", window.location.origin + "/").href;
+  const isSubPage = window.location.pathname.includes("/pages/");
+const AUDIO_SRC = isSubPage ? "../../assets/audio/bg-music.mp3" : "assets/audio/bg-music.mp3";
+
   const KEY_PLAYING = "unindra_music_playing";
   const KEY_TIME = "unindra_music_time";
 
