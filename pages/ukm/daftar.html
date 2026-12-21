@@ -126,6 +126,11 @@
             <label for="regUkm" class="wajib">UKM Tujuan</label>
             <select id="regUkm" required></select>
           </div>
+          <div class="field-group">
+            <label for="regWa" class="wajib">Nomor WhatsApp</label>
+            <input type="tel" id="regWa" inputmode="tel" autocomplete="tel" placeholder="Contoh: 081234567890" required />
+            <small style="display:block; margin-top:0.25rem; color:#64748b; font-size:0.78rem;">Hanya dilihat oleh admin/pengurus untuk menghubungi pendaftar.</small>
+          </div>
         </div>
          
         <button type="submit" class="btn btn-primary" style="margin-top: 1.25rem;">Kirim Pendaftaran</button>
@@ -146,7 +151,7 @@
   </footer>
 
   <script src="../../js/data.js"></script>
-  <script src="../../js/app.js?v=47"></script>
+  <script src="../../js/app.js?v=48"></script>
   <script src="../../js/scroll-effect.js"></script>
   <script src="../../js/auth-status.js?v=46"></script>
   <script src="../../js/ukm-rating.js"></script>

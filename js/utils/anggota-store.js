@@ -88,6 +88,7 @@
         npm: String(p.npm || '').trim(),
         nama: String(p.nama || '').trim(),
         prodi: String(p.prodi || '-').trim(),
+        whatsapp: String(p.whatsapp || '').trim(),
         ukmId: meta.ukmId,
         ukmNama: meta.ukmNama,
         tanggalGabung: getLocalIsoDate(),
@@ -137,6 +138,9 @@
     if (found) {
       found.nama = String(pendaftar.nama || found.nama).trim();
       found.prodi = String(pendaftar.prodi || found.prodi || '-').trim();
+      if (pendaftar.whatsapp) {
+        found.whatsapp = String(pendaftar.whatsapp).trim();
+      }
       found.ukmId = meta.ukmId;
       found.ukmNama = meta.ukmNama;
       found.statusAnggota = 'Aktif';
@@ -147,6 +151,7 @@
         npm: String(pendaftar.npm || '').trim(),
         nama: String(pendaftar.nama || '').trim(),
         prodi: String(pendaftar.prodi || '-').trim(),
+        whatsapp: String(pendaftar.whatsapp || '').trim(),
         ukmId: meta.ukmId,
         ukmNama: meta.ukmNama,
         tanggalGabung: getLocalIsoDate(),

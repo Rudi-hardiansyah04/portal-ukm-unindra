@@ -282,6 +282,23 @@ function showCustomAlert(pesan) {
   };
 }
 
+function normalizeWaDigits(raw) {
+  let digits = String(raw || '').replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('0')) {
+    digits = '62' + digits.slice(1);
+  } else if (digits.startsWith('8')) {
+    digits = '62' + digits;
+  }
+  return digits;
+}
+
+function formatWaDisplay(raw) {
+  const wa = normalizeWaDigits(raw);
+  if (!wa) return '';
+  return wa.startsWith('62') ? '0' + wa.slice(2) : '+' + wa;
+}
+
 function setupFormPendaftaran() {
   const form = document.getElementById('daftarForm');
   const successBox = document.getElementById('daftarSuccess');
@@ -292,14 +309,23 @@ function setupFormPendaftaran() {
     const nama = document.getElementById('regNama').value.trim();
     const prodi = document.getElementById('regProdi').value;
     const ukm = document.getElementById('regUkm').value;
+    const waEl = document.getElementById('regWa');
+    const waDigits = normalizeWaDigits(waEl ? waEl.value : '');
 
     if (!npm || !nama) return;
 
+    if (!/^628\d{7,13}$/.test(waDigits)) {
+      showCustomAlert('Nomor WhatsApp tidak valid. Masukkan nomor aktif seperti 081234567890 atau +6281234567890.');
+      if (waEl) waEl.focus();
+      return;
+    }
+
+    const whatsapp = formatWaDisplay(waDigits);
     const pendaftar = StorageDB.getPendaftar();
-    pendaftar.unshift({ npm, nama, prodi, ukm, status: 'Menunggu' });
+    pendaftar.unshift({ npm, nama, prodi, whatsapp, ukm, status: 'Menunggu' });
     StorageDB.savePendaftar(pendaftar);
 
     form.reset();
-    showCustomAlert(`Pendaftaran atas nama ${nama} (${npm}) ke ${ukm} berhasil dikirim! silahkan tunggu verifikasi dari pengurus. terima kasih`);
+    showCustomAlert(`Pendaftaran atas nama ${nama} (${npm}) ke ${ukm} berhasil dikirim! Silakan tunggu verifikasi dari pengurus. Terima kasih.`);
   });
 }

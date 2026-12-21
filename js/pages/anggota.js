@@ -13,6 +13,41 @@
       .replace(/'/g, '&#39;');
   }
 
+  function normalizeWaDigits(raw) {
+    let digits = String(raw || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('0')) {
+      digits = '62' + digits.slice(1);
+    } else if (digits.startsWith('8')) {
+      digits = '62' + digits;
+    }
+    return digits;
+  }
+
+  function formatWaDisplay(raw) {
+    const wa = normalizeWaDigits(raw);
+    if (!wa) return '';
+    return wa.startsWith('62') ? '0' + wa.slice(2) : '+' + wa;
+  }
+
+  function buildWaCellHtml(member) {
+    const digits = normalizeWaDigits(member.whatsapp);
+    if (!digits) return '<span class="wa-empty">-</span>';
+
+    const display = formatWaDisplay(digits);
+    const nama = String(member.nama || 'Anggota').trim();
+    const ukmNama = String(member.ukmNama || member.ukmId || 'UKM').trim();
+    const message = `Halo ${nama}, kami dari Pengurus ${ukmNama} UNINDRA. `;
+    const href = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+
+    return `
+      <div class="wa-cell">
+        <span class="wa-number">${escapeHtml(display)}</span>
+        <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="btn-wa">Chat WA</a>
+      </div>
+    `;
+  }
+
   function formatIndoDate(iso) {
     if (!iso || typeof iso !== 'string') return '-';
     const parts = iso.split('-');
@@ -226,7 +261,6 @@
         matchMemberToUser(a, user, ukmList)
       );
 
-      // Filter UKM aktif untuk statistik & tabel
       const ukmFilteredMembers =
         adminMode && selectedUkmId !== 'all'
           ? scopedMembers.filter((a) => {
@@ -251,7 +285,6 @@
       statAktifEl.textContent = aktifCount;
       statNonaktifEl.textContent = nonaktifCount;
 
-      // Hitung kuota & sisa kursi
       const kuotaUkmSet =
         adminMode && selectedUkmId !== 'all'
           ? ukmList.filter((u) => String(u.id || '').toLowerCase() === selectedUkmId)
@@ -272,7 +305,6 @@
         statKuotaLabelEl.textContent = 'Kuota belum diatur';
       }
 
-      // Chip ringkasan kuota per UKM (khusus Admin)
       if (adminMode && quotaCardEl && quotaBoxEl && ukmList.length > 0) {
         quotaCardEl.style.display = 'block';
         const allChipClass = selectedUkmId === 'all' ? 'quota-chip active' : 'quota-chip';
@@ -302,7 +334,6 @@
         });
       }
 
-      // Filter status & pencarian teks
       const statusFilter = filterStatusEl ? filterStatusEl.value : 'all';
       const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
 
@@ -314,6 +345,7 @@
           String(a.nama || '').toLowerCase().includes(query) ||
           String(a.npm || '').toLowerCase().includes(query) ||
           String(a.prodi || '').toLowerCase().includes(query) ||
+          String(a.whatsapp || '').toLowerCase().includes(query) ||
           String(a.ukmNama || '').toLowerCase().includes(query)
         );
       });
@@ -327,7 +359,7 @@
           ukmFilteredMembers.length === 0
             ? 'Belum ada anggota terdaftar. Terima pendaftar di menu Data Pendaftar untuk menambah anggota otomatis.'
             : 'Tidak ada anggota yang cocok dengan pencarian atau filter.';
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:1.25rem; color:var(--muted);">${msg}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:1.25rem; color:var(--muted);">${msg}</td></tr>`;
         return;
       }
 
@@ -347,6 +379,7 @@
               <td>${escapeHtml(a.npm)}</td>
               <td><strong>${escapeHtml(a.nama)}</strong></td>
               <td>${escapeHtml(a.prodi || '-')}</td>
+              <td>${buildWaCellHtml(a)}</td>
               <td>${escapeHtml(a.ukmNama || a.ukmId)}</td>
               <td>${formatIndoDate(a.tanggalGabung)}</td>
               <td><span class="status-badge ${badgeClass}">${isAktif ? 'Aktif' : 'Nonaktif'}</span></td>

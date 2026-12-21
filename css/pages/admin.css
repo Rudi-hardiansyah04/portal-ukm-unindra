@@ -733,3 +733,43 @@ th, td {
     box-sizing: border-box;
   }
 }
+
+/* === WHATSAPP_STYLES === */
+.wa-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  white-space: nowrap;
+}
+
+.wa-number {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.wa-empty {
+  color: #94a3b8;
+  font-size: 0.84rem;
+}
+
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: #15803d;
+  border: 1px solid #16a34a;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-wa:hover {
+  background: #16a34a;
+  color: #ffffff;
+}

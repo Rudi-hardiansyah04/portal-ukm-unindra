@@ -8,6 +8,49 @@
       .replace(/'/g, '&#39;');
   }
 
+  function normalizeWaDigits(raw) {
+    let digits = String(raw || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.startsWith('0')) {
+      digits = '62' + digits.slice(1);
+    } else if (digits.startsWith('8')) {
+      digits = '62' + digits;
+    }
+    return digits;
+  }
+
+  function formatWaDisplay(raw) {
+    const wa = normalizeWaDigits(raw);
+    if (!wa) return '';
+    return wa.startsWith('62') ? '0' + wa.slice(2) : '+' + wa;
+  }
+
+  function buildWaCellHtml(item) {
+    const digits = normalizeWaDigits(item.whatsapp);
+    if (!digits) return '<span class="wa-empty">-</span>';
+
+    const display = formatWaDisplay(digits);
+    const nama = String(item.nama || 'Mahasiswa').trim();
+    const npm = String(item.npm || '-').trim();
+    const ukm = String(item.ukm || 'UKM').trim();
+    const status = String(item.status || 'Menunggu').toLowerCase();
+
+    let message = `Halo ${nama}, kami dari Pengurus ${ukm} UNINDRA terkait pendaftaran Anda (NPM ${npm}). `;
+    if (status === 'diterima') {
+      message = `Halo ${nama}, selamat! Pendaftaran Anda di ${ukm} UNINDRA (NPM ${npm}) telah diterima. `;
+    } else if (status === 'ditolak') {
+      message = `Halo ${nama}, kami dari Pengurus ${ukm} UNINDRA terkait hasil verifikasi pendaftaran Anda (NPM ${npm}). `;
+    }
+
+    const href = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+    return `
+      <div class="wa-cell">
+        <span class="wa-number">${escapeHtml(display)}</span>
+        <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="btn-wa">Chat WA</a>
+      </div>
+    `;
+  }
+
   function getActiveUser() {
     if (typeof SessionManager !== 'undefined' && typeof SessionManager.getUser === 'function') {
       return SessionManager.getUser();
@@ -272,7 +315,7 @@
         const emptyText = adminMode
           ? 'Belum ada data pendaftar mahasiswa.'
           : 'Belum ada mahasiswa yang mendaftar ke UKM Anda.';
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:1rem; color:var(--muted);">${emptyText}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:1rem; color:var(--muted);">${emptyText}</td></tr>`;
       } else {
         tbody.innerHTML = visiblePendaftar
           .map(({ item, origIdx }) => {
@@ -293,6 +336,7 @@
                 <td>${escapeHtml(item.npm)}</td>
                 <td><strong>${escapeHtml(item.nama)}</strong></td>
                 <td>${escapeHtml(item.prodi)}</td>
+                <td>${buildWaCellHtml(item)}</td>
                 <td>${escapeHtml(item.ukm)}</td>
                 <td>
                   <span style="${badgeColor} padding:0.25rem 0.65rem; border-radius:999px; font-size:0.78rem; font-weight:700;">
