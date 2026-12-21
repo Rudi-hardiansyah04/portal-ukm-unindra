@@ -300,6 +300,6 @@ function setupFormPendaftaran() {
     StorageDB.savePendaftar(pendaftar);
 
     form.reset();
-    showCustomAlert(`Pendaftaran atas nama ${nama} (${npm}) ke ${ukm} berhasil dikirim! Silakan cek verifikasi di portal pengurus.`);
+    showCustomAlert(`Pendaftaran atas nama ${nama} (${npm}) ke ${ukm} berhasil dikirim! silahkan tunggu verifikasi dari pengurus. terima kasih`);
   });
 }

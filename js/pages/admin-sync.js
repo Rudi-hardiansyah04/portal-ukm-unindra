@@ -1,4 +1,13 @@
 (function () {
+  function escapeHtml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function getActiveUser() {
     if (typeof SessionManager !== 'undefined' && typeof SessionManager.getUser === 'function') {
       return SessionManager.getUser();
@@ -41,7 +50,7 @@
 
     setTimeout(() => {
       toast.remove();
-    }, 2600);
+    }, 3000);
   }
 
   function showConfirmModal({ title, message, confirmText = 'Ya, Hapus', onConfirm }) {
@@ -177,11 +186,14 @@
       }
       showConfirmModal({
         title: 'Kosongkan Semua Riwayat',
-        message: `Yakin ingin menghapus semua (${current.length}) riwayat pendaftar? Tindakan ini tidak bisa dibatalkan.`,
+        message: `Yakin ingin menghapus semua (${current.length}) riwayat pendaftar? Daftar Anggota UKM yang sudah terdaftar tetap aman dan tidak ikut terhapus.`,
         confirmText: 'Kosongkan',
         onConfirm: () => {
+          if (typeof AnggotaStore !== 'undefined') {
+            AnggotaStore.migrateFromPendaftarOnce();
+          }
           StorageDB.savePendaftar([]);
-          showToast('Semua riwayat pendaftar berhasil dikosongkan.');
+          showToast('Riwayat pendaftar dikosongkan. Anggota UKM tetap aman.');
           onChange();
         }
       });
@@ -191,6 +203,11 @@
   function syncDashboardWithBeranda() {
     if (typeof StorageDB === 'undefined') return;
     if (window.location.pathname.includes('ukm-kelola')) return;
+    if (window.location.pathname.includes('anggota.html')) return;
+
+    if (typeof AnggotaStore !== 'undefined') {
+      AnggotaStore.migrateFromPendaftarOnce();
+    }
 
     const user = getActiveUser();
     if (!user) return;
@@ -273,13 +290,13 @@
 
             return `
               <tr>
-                <td>${item.npm}</td>
-                <td><strong>${item.nama}</strong></td>
-                <td>${item.prodi}</td>
-                <td>${item.ukm}</td>
+                <td>${escapeHtml(item.npm)}</td>
+                <td><strong>${escapeHtml(item.nama)}</strong></td>
+                <td>${escapeHtml(item.prodi)}</td>
+                <td>${escapeHtml(item.ukm)}</td>
                 <td>
                   <span style="${badgeColor} padding:0.25rem 0.65rem; border-radius:999px; font-size:0.78rem; font-weight:700;">
-                    ${status}
+                    ${escapeHtml(status)}
                   </span>
                 </td>
                 <td style="display:flex; gap:0.35rem; flex-wrap:wrap;">
@@ -302,16 +319,20 @@
 
             if (action === 'Hapus') {
               if (!adminMode) return;
+              const isAccepted = (target.status || '').toLowerCase() === 'diterima';
+              const extraNote = isAccepted
+                ? ' Data anggota terdaftar di menu Anggota UKM tetap aman.'
+                : '';
               showConfirmModal({
                 title: 'Hapus Riwayat Pendaftar',
-                message: `Hapus riwayat pendaftar "${target.nama}" (${target.npm})?`,
+                message: `Hapus riwayat pendaftar "${target.nama}" (${target.npm})?${extraNote}`,
                 confirmText: 'Ya, Hapus',
                 onConfirm: () => {
                   const latest = StorageDB.getPendaftar();
                   if (!latest[idx]) return;
                   latest.splice(idx, 1);
                   StorageDB.savePendaftar(latest);
-                  showToast(`Data "${target.nama}" berhasil dihapus.`);
+                  showToast(`Riwayat "${target.nama}" berhasil dihapus.`);
                   syncDashboardWithBeranda();
                 }
               });
@@ -319,8 +340,28 @@
             }
 
             if (matchUkmForUser(target.ukm, user, StorageDB.getUKM())) {
+              const wasAccepted = (target.status || '').toLowerCase() === 'diterima';
               target.status = action;
               StorageDB.savePendaftar(current);
+
+              if (action === 'Diterima' && typeof AnggotaStore !== 'undefined') {
+                const res = AnggotaStore.upsertFromPendaftar(target);
+                if (res && res.quotaInfo && res.quotaInfo.isFull && res.quotaInfo.aktif > res.quotaInfo.kuota) {
+                  showToast(`"${target.nama}" masuk Anggota UKM (catatan: kuota terlampaui ${res.quotaInfo.aktif}/${res.quotaInfo.kuota}).`);
+                } else {
+                  showToast(`"${target.nama}" diterima & otomatis masuk ke Anggota UKM.`);
+                }
+              } else if (action === 'Ditolak' && wasAccepted && typeof AnggotaStore !== 'undefined') {
+                const removed = AnggotaStore.removeByPendaftar(target);
+                showToast(
+                  removed
+                    ? `"${target.nama}" ditolak & dikeluarkan dari Anggota UKM.`
+                    : `Status "${target.nama}" diubah menjadi Ditolak.`
+                );
+              } else {
+                showToast(`Status "${target.nama}" diubah menjadi ${action}.`);
+              }
+
               syncDashboardWithBeranda();
             }
           });

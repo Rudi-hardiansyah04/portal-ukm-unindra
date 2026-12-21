@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anggota UKM - Panel Pengelola Portal UKM UNINDRA</title>
+  <link rel="stylesheet" href="../../css/style.css?v=46" />
+  <link rel="stylesheet" href="../../css/pages/admin.css?v=47" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-nav-inner">
+      <a href="dashboard.html" class="admin-brand">
+        <span class="admin-brand-logo">U</span>
+        <span class="admin-brand-text">
+          <span class="admin-brand-title">Portal UKM UNINDRA</span>
+          <span class="admin-brand-sub">Panel Pengelola</span>
+        </span>
+      </a>
+      <nav class="admin-nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="ukm-kelola.html">Kelola UKM</a>
+        <a href="pendaftar.html">Data Pendaftar</a>
+        <a href="anggota.html" class="active">Anggota UKM</a>
+        <a href="../../index.html">Lihat Portal</a>
+        <button type="button" class="admin-logout-btn" id="btnAdminLogout">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <h1 class="admin-page-title">Daftar Anggota UKM Terdaftar</h1>
+    <p class="admin-role-text" id="welcomeUser">Memuat akun pengelola...</p>
+    <p class="admin-info-note">
+      Anggota otomatis tercatat di sini saat pendaftar berstatus <strong>Diterima</strong>.
+      Menghapus riwayat di halaman <strong>Data Pendaftar</strong> tidak menghapus daftar anggota resmi ini.
+    </p>
+
+    <section class="admin-stats-grid">
+      <div class="admin-stat-box">
+        <span>Total Anggota</span>
+        <strong id="statTotalAnggota">0</strong>
+      </div>
+      <div class="admin-stat-box">
+        <span>Anggota Aktif</span>
+        <strong id="statAnggotaAktif">0</strong>
+      </div>
+      <div class="admin-stat-box">
+        <span>Nonaktif / Keluar</span>
+        <strong id="statAnggotaNonaktif">0</strong>
+      </div>
+      <div class="admin-stat-box">
+        <span>Kuota &amp; Sisa Kursi</span>
+        <strong id="statKuotaValue">-</strong>
+        <small id="statKuotaLabel"></small>
+      </div>
+    </section>
+
+    <section class="admin-card" id="quotaSummaryCard" style="margin-bottom:1.25rem; display:none;">
+      <h2>Ringkasan Kuota per UKM</h2>
+      <div class="quota-chips" id="quotaSummaryBox"></div>
+    </section>
+
+    <section class="admin-card">
+      <div class="anggota-card-head">
+        <h2>Anggota Resmi Bergabung</h2>
+        <span class="anggota-count-info" id="anggotaCountInfo">0 data ditampilkan</span>
+      </div>
+
+      <div class="anggota-toolbar">
+        <input
+          type="search"
+          id="searchAnggota"
+          class="anggota-search"
+          placeholder="Cari nama, NPM, atau prodi..."
+          aria-label="Cari anggota UKM"
+        />
+        <select id="filterStatus" class="anggota-select" aria-label="Filter status anggota">
+          <option value="all">Semua Status</option>
+          <option value="Aktif">Aktif</option>
+          <option value="Nonaktif">Nonaktif</option>
+        </select>
+        <div id="filterUkmWrap">
+          <select id="filterUkm" class="anggota-select" aria-label="Filter UKM">
+            <option value="all">Semua UKM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>NPM</th>
+              <th>Nama Anggota</th>
+              <th>Prodi</th>
+              <th>UKM</th>
+              <th>Tgl. Bergabung</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="anggotaTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/data.js"></script>
+  <script src="../../js/utils/session.js"></script>
+  <script src="../../js/utils/anggota-store.js?v=47"></script>
+  <script src="../../js/admin-menu.js?v=47"></script>
+  <script src="../../js/pages/anggota.js?v=47"></script>
+</body>
+</html>
