@@ -8,16 +8,24 @@ const SessionManager = {
   getUser() {
     try {
       const raw = localStorage.getItem(this.KEY);
-      if (!raw || raw === 'active') return null;
+      if (!raw || raw === 'active' || raw === 'false' || raw === 'null') return null;
       return JSON.parse(raw);
     } catch (_) {
       return null;
     }
   },
 
+  getSession() {
+    return this.getUser();
+  },
+
   isLoggedIn() {
-    const val = localStorage.getItem(this.KEY);
-    return Boolean(val && val !== 'false' && val !== 'null');
+    return Boolean(this.getUser());
+  },
+
+  isAdmin() {
+    const user = this.getUser();
+    return Boolean(user && (user.role === 'admin' || user.ukmId === 'all'));
   },
 
   logout() {

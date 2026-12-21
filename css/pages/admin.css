@@ -1,3 +1,6 @@
+/* =========================================
+   1. STYLE LAMA (dipakai dashboard.html)
+   ========================================= */
 .admin-layout {
   display: grid;
   grid-template-columns: 230px 1fr;
@@ -11,6 +14,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
+
+.sidebar-top-row {
+  display: block;
 }
 
 .sidebar-brand {
@@ -111,15 +118,278 @@ th, td {
   font-size: 0.8rem;
 }
 
-@media (max-width: 768px) {
-  .admin-layout { grid-template-columns: 1fr; }
-  .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .sidebar-brand { width: 100%; }
+/* =========================================
+   2. STYLE NAVBAR & PANEL (ukm-kelola & pendaftar)
+   ========================================= */
+.admin-header {
+  background: #ffffff;
+  border-bottom: 2px solid #002855;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  box-shadow: 0 2px 10px rgba(0, 40, 85, 0.06);
 }
 
-/* Responsif untuk layar Tablet & HP */
+.admin-nav-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.75rem 4.25rem 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: #002855;
+}
+
+.admin-brand:visited,
+.admin-brand:hover {
+  color: #002855;
+  text-decoration: none;
+}
+
+.admin-brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #002855, #004080);
+  border: 2px solid #facc15;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.admin-brand-title {
+  font-weight: 800;
+  font-size: 1rem;
+  color: #002855;
+  letter-spacing: -0.01em;
+}
+
+.admin-brand-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.02em;
+}
+
+.admin-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.admin-nav-links a {
+  text-decoration: none;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.admin-nav-links a:hover {
+  background: #f1f5f9;
+  color: #002855;
+}
+
+.admin-nav-links a.active {
+  background: #002855;
+  color: #ffffff;
+}
+
+.admin-logout-btn {
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid #002855;
+  background: #ffffff;
+  color: #002855;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-left: 0.25rem;
+}
+
+.admin-logout-btn:hover {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+/* Tombol garis 3 (tersembunyi di desktop) */
+.admin-hamburger {
+  display: none;
+  appearance: none;
+  -webkit-appearance: none;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0;
+  margin: 0;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  box-shadow: none;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-hamburger:hover {
+  background: #f1f5f9;
+  border-color: #002855;
+}
+
+.admin-hamburger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 999px;
+  background: #002855;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.admin-hamburger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.admin-hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.admin-hamburger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.sidebar .admin-hamburger--dark {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .admin-hamburger--dark:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.sidebar .admin-hamburger--dark span {
+  background: #ffffff;
+}
+
+.admin-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.admin-page-title {
+  margin: 0 0 0.35rem;
+  color: #002855;
+  font-size: 1.65rem;
+}
+
+.admin-role-text {
+  margin: 0 0 1.25rem;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-stat-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.admin-stat-box span {
+  display: block;
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.admin-stat-box strong {
+  font-size: 1.6rem;
+  color: #002855;
+}
+
+.admin-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.15rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.admin-card h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+  color: #002855;
+}
+
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  margin-top: 0;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.72rem 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.88rem;
+}
+
+.admin-table th {
+  color: #002855;
+  font-weight: 700;
+  background: #f8fafc;
+}
+
+/* =========================================
+   3. RESPONSIF HP & TABLET (Menu Garis 3 di Kanan)
+   ========================================= */
 @media (max-width: 768px) {
-  /* Ubah layout dari sampingan (kiri-kanan) jadi atas-bawah */
   .admin-layout,
   .dashboard-container,
   .admin-wrapper {
@@ -128,47 +398,151 @@ th, td {
     width: 100%;
   }
 
-  /* Menu sidebar berubah jadi bar menu atas yang bisa di-scroll ke samping */
-  .sidebar,
-  .admin-sidebar,
-  .admin-nav {
+  /* Header baru (ukm-kelola.html & pendaftar.html) */
+  .admin-nav-inner {
+    padding: 0.7rem 1rem;
+    gap: 0.5rem 0.75rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .admin-brand {
+    order: 1;
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+
+  .admin-brand-text {
+    min-width: 0;
+  }
+
+  .admin-brand-title {
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admin-header .admin-hamburger {
+    display: inline-flex;
+    order: 2;
+    margin-left: auto;
+  }
+
+  .admin-nav-links {
+    display: none;
+    order: 3;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .admin-nav-links.open {
+    display: flex;
+  }
+
+  .admin-nav-links a {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    box-sizing: border-box;
+  }
+
+  .admin-logout-btn {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 0.25rem;
+    padding: 0.6rem 0.85rem;
+    text-align: center;
+  }
+
+  /* Sidebar dashboard.html berubah jadi top bar + garis 3 di kanan */
+  .sidebar {
     width: 100% !important;
     min-width: 100% !important;
     height: auto !important;
-    position: relative !important;
+    position: sticky !important;
+    top: 0;
+    z-index: 60;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+    gap: 0 !important;
+    padding: 0.75rem 1rem !important;
+    box-sizing: border-box;
+  }
+
+  .sidebar-top-row {
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 8px;
-    padding: 12px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0.75rem;
   }
 
-  .sidebar a,
-  .admin-sidebar a,
-  .admin-nav a {
-    white-space: nowrap;
-    flex-shrink: 0;
+  .sidebar-brand {
+    width: auto !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    border-bottom: none !important;
   }
 
-  /* Konten utama mengambil lebar penuh */
+  .sidebar .admin-hamburger {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .sidebar > a,
+  .sidebar > button:not(.admin-hamburger),
+  .sidebar > nav {
+    display: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .sidebar.menu-open .sidebar-top-row {
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .sidebar.menu-open > a,
+  .sidebar.menu-open > button:not(.admin-hamburger) {
+    display: block;
+    margin-top: 0.3rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  .sidebar.menu-open > nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
   .main-content,
   .admin-content,
-  .dashboard-main {
+  .dashboard-main,
+  .admin-main {
     width: 100% !important;
     margin-left: 0 !important;
     padding: 16px;
+    box-sizing: border-box;
   }
 
-  /* Kartu statistik tersusun rapi 1 atau 2 kolom */
   .stats-grid,
   .card-grid {
     grid-template-columns: 1fr !important;
     gap: 12px;
   }
 
-  /* Tabel data bisa digeser ke samping tanpa merusak layar HP */
-  table {
+  table:not(.admin-table) {
     display: block;
     width: 100%;
     overflow-x: auto;

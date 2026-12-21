@@ -5,23 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kelola Data UKM - Admin Portal UKM UNINDRA</title>
   <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/pages/admin.css?v=41" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="../../index.html" class="brand">
-        <span class="brand-badge">U</span>
-        <span>Admin Portal UKM</span>
+    <header class="admin-header">
+    <div class="admin-nav-inner">
+      <a href="dashboard.html" class="admin-brand">
+        <span class="admin-brand-logo">U</span>
+        <span class="admin-brand-text">
+          <span class="admin-brand-title">Portal UKM UNINDRA</span>
+          <span class="admin-brand-sub">Panel Manajemen</span>
+        </span>
       </a>
-      <nav class="nav-links">
+      <nav class="admin-nav-links">
         <a href="dashboard.html">Dashboard</a>
         <a href="ukm-kelola.html" class="active">Kelola UKM</a>
         <a href="pendaftar.html">Data Pendaftar</a>
         <a href="../../index.html">Lihat Web Publik</a>
-        <button type="button" id="logoutBtn" class="btn btn-outline" style="padding:0.4rem 0.85rem;">Keluar</button>
+        <button type="button" id="logoutBtn" class="admin-logout-btn">Keluar</button>
       </nav>
     </div>
   </header>
+
 
   <main class="container" style="padding:1.75rem 1rem 3rem;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;">
@@ -100,8 +105,10 @@
       </table>
     </section>
   </main>
-
+  
+  <script src="../../js/utils/session.js?v=39"></script>
   <script src="../../js/data.js"></script>
-  <script src="../../js/pages/ukm-kelola.js"></script>
+  <script src="../../js/pages/ukm-kelola.js?v=39"></script>
+  <script src="../../js/admin-menu.js?v=45"></script>
 </body>
 </html>

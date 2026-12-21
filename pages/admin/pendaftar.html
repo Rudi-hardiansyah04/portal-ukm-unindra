@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Pendaftar - Portal UKM UNINDRA</title>
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/pages/admin.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-nav-inner">
+      <a href="dashboard.html" class="admin-brand">
+        <span class="admin-brand-logo">U</span>
+        <span class="admin-brand-text">
+          <span class="admin-brand-title">Portal UKM UNINDRA</span>
+          <span class="admin-brand-sub">Panel Manajemen</span>
+        </span>
+      </a>
+      <nav class="admin-nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="ukm-kelola.html">Kelola UKM</a>
+        <a href="pendaftar.html" class="active">Data Pendaftar</a>
+        <a href="../../index.html">Lihat Web Publik</a>
+        <button type="button" id="logoutBtn" class="admin-logout-btn">Keluar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <h1 class="admin-page-title">Data Pendaftar Anggota UKM</h1>
+    <p id="adminRoleInfo" class="admin-role-text">Memuat informasi akun...</p>
+
+    <section class="admin-stats-grid">
+      <div class="admin-stat-box">
+        <span>UKM Dikelola</span>
+        <strong id="statTotalUkm">0</strong>
+      </div>
+      <div class="admin-stat-box">
+        <span>Total Pendaftar</span>
+        <strong id="statTotalPendaftar">0</strong>
+      </div>
+      <div class="admin-stat-box">
+        <span>Menunggu Verifikasi</span>
+        <strong id="statMenunggu">0</strong>
+      </div>
+    </section>
+
+    <section class="admin-card">
+      <h2>Daftar Mahasiswa Pendaftar</h2>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>NPM</th>
+              <th>Nama Lengkap</th>
+              <th>Program Studi</th>
+              <th>UKM Tujuan</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="pendaftarTableBody">
+            <tr>
+              <td colspan="6" style="text-align:center; padding:1rem; color:#64748b;">
+                Memuat data pendaftar...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/utils/session.js?v=41"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/auth-status.js?v=46"></script>
+  <script src="../../js/pages/admin-sync.js?v=44"></script>
+  <script src="../../js/jazz-music.js"></script>
+  <script src="../../js/admin-menu.js?v=45"></script>
+</body>
+</html>

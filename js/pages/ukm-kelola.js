@@ -54,10 +54,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  const session = typeof SessionManager !== 'undefined' ? SessionManager.getSession() : null;
+  const session =
+    typeof SessionManager !== 'undefined' && typeof SessionManager.getUser === 'function'
+      ? SessionManager.getUser()
+      : null;
+
+  if (!session) {
+    window.location.href = '../auth/login.html';
+    return;
+  }
+
+  const isAdmin = session.role === 'admin' || session.ukmId === 'all';
+
+  function isOwnedUkm(ukm) {
+    if (isAdmin) return true;
+    const target = (session.ukmId || '').toLowerCase();
+    const id = (ukm.id || '').toLowerCase();
+    return Boolean(target && (id === target || id.includes(target)));
+  }
+
   const roleInfo = document.getElementById('adminRoleInfo');
-  if (session && roleInfo) {
-    roleInfo.textContent = `Login sebagai: ${session.nama} (${session.role.toUpperCase()})`;
+  if (roleInfo) {
+    roleInfo.textContent = isAdmin
+      ? `Login sebagai: ${session.nama} (ADMIN KAMPUS • Akses Penuh)`
+      : `Login sebagai: ${session.nama} (PENGURUS • Hanya Edit UKM Sendiri)`;
   }
 
   const logoutBtn = document.getElementById('logoutBtn');
@@ -70,17 +90,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const tbody = document.getElementById('ukmTableBody');
   const form = document.getElementById('ukmManageForm');
+  const formTitle = document.getElementById('formUkmTitle');
+  const namaInput = document.getElementById('ukmNama');
   const cancelBtn = document.getElementById('cancelEditBtn');
 
-  function renderTable() {
-    let list = loadUkmList();
-    // Jika login sebagai pengurus UKM Bavera, tampilkan Bavera; jika admin kampus, tampilkan semua
-    if (session && session.ukmId && session.ukmId !== 'all') {
-      list = list.filter((u) => (u.id || '').toLowerCase().includes(session.ukmId.toLowerCase()));
+  function resetFormState() {
+    form.reset();
+    document.getElementById('editUkmId').value = '';
+    cancelBtn.style.display = 'none';
+    if (isAdmin) {
+      form.style.display = '';
+      namaInput.readOnly = false;
+      formTitle.textContent = 'Tambah / Edit Data UKM';
+    } else {
+      form.style.display = 'none';
+      namaInput.readOnly = true;
+      formTitle.textContent = 'Klik tombol Edit pada UKM Anda untuk memperbarui data.';
     }
+  }
+
+  function renderTable() {
+    let list = loadUkmList().filter(isOwnedUkm);
 
     if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="6" style="padding:1rem;text-align:center;color:#64748b;">Belum ada data UKM. Tambahkan melalui form di atas.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="padding:1rem;text-align:center;color:#64748b;">Belum ada data UKM yang dapat dikelola.</td></tr>';
       return;
     }
 
@@ -99,7 +132,11 @@ document.addEventListener('DOMContentLoaded', () => {
           </td>
           <td style="padding:0.65rem;display:flex;gap:0.4rem;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline btn-edit-ukm" data-id="${u.id}" style="padding:0.3rem 0.65rem;font-size:0.8rem;">Edit</button>
-            <button type="button" class="btn btn-outline btn-del-ukm" data-id="${u.id}" style="padding:0.3rem 0.65rem;font-size:0.8rem;border-color:#ef4444;color:#dc2626;">Hapus</button>
+            ${
+              isAdmin
+                ? `<button type="button" class="btn btn-outline btn-del-ukm" data-id="${u.id}" style="padding:0.3rem 0.65rem;font-size:0.8rem;border-color:#ef4444;color:#dc2626;">Hapus</button>`
+                : ''
+            }
           </td>
         </tr>`
       )
@@ -108,44 +145,52 @@ document.addEventListener('DOMContentLoaded', () => {
     tbody.querySelectorAll('.btn-edit-ukm').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = loadUkmList().find((x) => x.id === btn.dataset.id);
-        if (!item) return;
+        if (!item || !isOwnedUkm(item)) return;
+
         document.getElementById('editUkmId').value = item.id;
-        document.getElementById('ukmNama').value = item.nama;
+        namaInput.value = item.nama;
+        namaInput.readOnly = !isAdmin;
         document.getElementById('ukmKategori').value = item.kategori || 'Olahraga';
         document.getElementById('ukmJadwal').value = item.jadwal || '';
         document.getElementById('ukmLokasi').value = item.lokasi || '';
         document.getElementById('ukmKuota').value = item.kuota || 45;
         document.getElementById('ukmStatus').value = item.status || 'Terbuka';
         document.getElementById('ukmDeskripsi').value = item.deskripsi || '';
-        document.getElementById('formUkmTitle').textContent = 'Edit Data: ' + item.nama;
+        formTitle.textContent = 'Edit Data: ' + item.nama;
+        form.style.display = '';
         cancelBtn.style.display = 'inline-block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
 
-    tbody.querySelectorAll('.btn-del-ukm').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const updated = loadUkmList().filter((x) => x.id !== btn.dataset.id);
-        saveUkmList(updated);
-        renderTable();
+    if (isAdmin) {
+      tbody.querySelectorAll('.btn-del-ukm').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!confirm('Yakin ingin menghapus data UKM ini?')) return;
+          const updated = loadUkmList().filter((x) => x.id !== btn.dataset.id);
+          saveUkmList(updated);
+          renderTable();
+        });
       });
-    });
+    }
   }
 
-  cancelBtn.addEventListener('click', () => {
-    form.reset();
-    document.getElementById('editUkmId').value = '';
-    document.getElementById('formUkmTitle').textContent = 'Tambah / Edit Data UKM';
-    cancelBtn.style.display = 'none';
-  });
+  cancelBtn.addEventListener('click', resetFormState);
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const list = loadUkmList();
     const editId = document.getElementById('editUkmId').value;
+    const idx = list.findIndex((x) => x.id === editId);
+
+    if (!isAdmin && (!editId || idx === -1 || !isOwnedUkm(list[idx]))) {
+      alert('Pengurus hanya dapat mengedit data UKM miliknya sendiri.');
+      return;
+    }
+
     const payload = {
-      id: editId || document.getElementById('ukmNama').value.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      nama: document.getElementById('ukmNama').value.trim(),
+      id: editId || namaInput.value.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      nama: !isAdmin && idx !== -1 ? list[idx].nama : namaInput.value.trim(),
       kategori: document.getElementById('ukmKategori').value,
       jadwal: document.getElementById('ukmJadwal').value.trim(),
       lokasi: document.getElementById('ukmLokasi').value.trim(),
@@ -154,20 +199,18 @@ document.addEventListener('DOMContentLoaded', () => {
       deskripsi: document.getElementById('ukmDeskripsi').value.trim()
     };
 
-    const idx = list.findIndex((x) => x.id === editId);
     if (idx !== -1) {
-      list[idx] = payload;
-    } else {
+      // Gabungkan agar data prestasi/unggulan/video/poster tidak hilang
+      list[idx] = { ...list[idx], ...payload };
+    } else if (isAdmin) {
       list.push(payload);
     }
 
     saveUkmList(list);
-    form.reset();
-    document.getElementById('editUkmId').value = '';
-    document.getElementById('formUkmTitle').textContent = 'Tambah / Edit Data UKM';
-    cancelBtn.style.display = 'none';
+    resetFormState();
     renderTable();
   });
 
+  resetFormState();
   renderTable();
 });
