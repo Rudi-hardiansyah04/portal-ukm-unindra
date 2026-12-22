@@ -773,3 +773,31 @@ th, td {
   background: #16a34a;
   color: #ffffff;
 }
+
+/* === ADMIN_BRAND_LOGO_IMG === */
+img.admin-brand-logo.brand-logo-img {
+  padding: 2px;
+  background: #ffffff;
+  object-fit: contain;
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sidebar-brand-logo {
+  width: 34px;
+  height: 34px;
+  padding: 2px;
+  background: #ffffff;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid #facc15;
+  display: block;
+  flex-shrink: 0;
+}
