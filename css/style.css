@@ -356,7 +356,10 @@ img, video, iframe {
 }
 
 .agenda-date {
-  min-width: 62px;
+  flex: 0 0 78px;
+  width: 78px;
+  box-sizing: border-box;
+  white-space: nowrap;
   background: var(--primary);
   color: #ffffff;
   border-radius: 10px;
@@ -372,6 +375,11 @@ img, video, iframe {
   font-weight: 500;
   color: #ffe082;
   font-size: 0.72rem;
+}
+
+.agenda-info {
+  flex: 1;
+  min-width: 0;
 }
 
 .agenda-info h4 {
