@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kelola Data UKM - Admin Portal UKM UNINDRA</title>
   <link rel="stylesheet" href="../../css/style.css?v=52" />
-  <link rel="stylesheet" href="../../css/pages/admin.css?v=49" />
+  <link rel="stylesheet" href="../../css/pages/admin.css?v=50" />
   <link rel="icon" type="image/jpeg" href="../../assets/img/logo%20kampus%20unindra.jpeg" />
 </head>
 <body>
-    <header class="admin-header">
+  <header class="admin-header">
     <div class="admin-nav-inner">
       <a href="dashboard.html" class="admin-brand">
         <img src="../../assets/img/logo%20kampus%20unindra.jpeg" alt="Logo UNINDRA" class="admin-brand-logo brand-logo-img" />
@@ -29,7 +29,6 @@
     </div>
   </header>
 
-
   <main class="container" style="padding:1.75rem 1rem 3rem;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;">
       <div>
@@ -41,17 +40,17 @@
     </div>
 
     <!-- Form Tambah / Edit UKM -->
-    <section class="card" style="padding:1.25rem;margin-bottom:1.5rem;border-radius:14px;">
-      <h3 style="margin:0 0 0.9rem;color:var(--primary-dark,#002855);" id="formUkmTitle">Tambah / Edit Data UKM</h3>
-      <form id="ukmManageForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.85rem;">
+    <section class="ukm-panel-card" id="ukmFormCard">
+      <h3 class="ukm-form-title" id="formUkmTitle">Tambah / Edit Data UKM</h3>
+      <form id="ukmManageForm" class="ukm-form-grid">
         <input type="hidden" id="editUkmId" />
         <div>
-          <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">Nama UKM</label>
-          <input type="text" id="ukmNama" required placeholder="Contoh: UKM Bavera (Bulutangkis)" style="width:100%;padding:0.6rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;" />
+          <label for="ukmNama">Nama UKM</label>
+          <input type="text" id="ukmNama" required placeholder="Contoh: UKM Bavera (Bulutangkis)" />
         </div>
         <div>
-          <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">Bidang / Kategori</label>
-          <select id="ukmKategori" style="width:100%;padding:0.6rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;">
+          <label for="ukmKategori">Bidang / Kategori</label>
+          <select id="ukmKategori">
             <option value="Olahraga">Olahraga</option>
             <option value="Seni & Budaya">Seni & Budaya</option>
             <option value="Kerohanian">Kerohanian</option>
@@ -60,44 +59,44 @@
           </select>
         </div>
         <div>
-          <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">Jadwal Latihan</label>
-          <input type="text" id="ukmJadwal" required placeholder="Selasa & Jumat, 16.00 - 19.00 WIB" style="width:100%;padding:0.6rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;" />
+          <label for="ukmJadwal">Jadwal Latihan</label>
+          <input type="text" id="ukmJadwal" required placeholder="Selasa & Jumat, 16.00 - 19.00 WIB" />
         </div>
         <div>
-          <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">Lokasi Kegiatan</label>
-          <input type="text" id="ukmLokasi" required placeholder="GOR Kampus B UNINDRA Gedong" style="width:100%;padding:0.6rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;" />
+          <label for="ukmLokasi">Lokasi Kegiatan</label>
+          <input type="text" id="ukmLokasi" required placeholder="GOR Kampus B UNINDRA Gedong" />
         </div>
         <div>
-          <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">Kuota Anggota</label>
-          <input type="number" id="ukmKuota" value="45" min="1" required style="width:100%;padding:0.6rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;" />
+          <label for="ukmKuota">Kuota Anggota</label>
+          <input type="number" id="ukmKuota" value="45" min="1" required />
         </div>
         <div>
-          <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">Status Pendaftaran</label>
-          <select id="ukmStatus" style="width:100%;padding:0.6rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;">
+          <label for="ukmStatus">Status Pendaftaran</label>
+          <select id="ukmStatus">
             <option value="Terbuka">Terbuka</option>
             <option value="Ditutup">Ditutup</option>
           </select>
         </div>
         <div style="grid-column:1/-1;">
-          <label style="display:block;font-size:0.82rem;font-weight:700;margin-bottom:0.3rem;">Deskripsi Singkat</label>
-          <input type="text" id="ukmDeskripsi" required placeholder="Deskripsi profil dan kegiatan utama UKM..." style="width:100%;padding:0.6rem 0.75rem;border:1px solid #cbd5e1;border-radius:8px;" />
+          <label for="ukmDeskripsi">Deskripsi Singkat</label>
+          <input type="text" id="ukmDeskripsi" required placeholder="Deskripsi profil dan kegiatan utama UKM..." />
         </div>
-        <div style="grid-column:1/-1;display:flex;gap:0.6rem;">
+        <div class="ukm-form-actions">
           <button type="submit" class="btn btn-primary">Simpan Data UKM</button>
-          <button type="button" id="cancelEditBtn" class="btn btn-outline" style="display:none;">Batal Edit</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-cancel-edit" style="display:none;">Batal Edit</button>
         </div>
       </form>
     </section>
 
     <!-- Daftar UKM Terdaftar -->
-    <section class="card" style="padding:1.25rem;border-radius:14px;overflow-x:auto;">
+    <section class="ukm-panel-card ukm-table-card">
       <h3 style="margin:0 0 0.9rem;color:var(--primary-dark,#002855);">Daftar UKM Aktif</h3>
       <table style="width:100%;border-collapse:collapse;font-size:0.9rem;text-align:left;">
         <thead>
           <tr style="border-bottom:2px solid #e2e8f0;color:var(--primary-dark,#002855);">
             <th style="padding:0.65rem;">Nama UKM</th>
             <th style="padding:0.65rem;">Kategori</th>
-            <th style="padding:0.65rem;">Jadwal & Lokasi</th>
+            <th style="padding:0.65rem;">Jadwal &amp; Lokasi</th>
             <th style="padding:0.65rem;">Kuota</th>
             <th style="padding:0.65rem;">Status</th>
             <th style="padding:0.65rem;">Aksi</th>
@@ -107,10 +106,10 @@
       </table>
     </section>
   </main>
-  
+
   <script src="../../js/utils/session.js?v=39"></script>
   <script src="../../js/data.js"></script>
-  <script src="../../js/pages/ukm-kelola.js?v=39"></script>
+  <script src="../../js/pages/ukm-kelola.js?v=50"></script>
   <script src="../../js/admin-menu.js?v=48"></script>
 </body>
 </html>
