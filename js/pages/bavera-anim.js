@@ -15,7 +15,7 @@ function initBaveraRallyAnimation(targetParent, ukmNama) {
     </div>
     <canvas id="baveraCourtCanvas" width="620" height="210"></canvas>
     <div class="rally-controls">
-      <small style="color:#dbeafe; font-size:0.78rem;">HTML5 Canvas + RequestAnimationFrame</small>
+      
       <div style="display:flex; gap:0.5rem;">
         <button type="button" id="btnSmashBavera" class="btn btn-accent" style="padding:0.35rem 0.85rem; font-size:0.8rem;">🔥 Smash!</button>
         <button type="button" id="btnToggleRally" style="background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius:8px; padding:0.35rem 0.75rem; font-size:0.8rem; cursor:pointer;">Jeda</button>
